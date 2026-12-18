@@ -1,0 +1,107 @@
+/bakery-website
+ ├── public
+ │   ├── css
+ │   ├── images
+ │   └── js
+ ├── views (EJS)
+ │   ├── home.ejs
+ │   ├── menu.ejs
+ │   ├── custom-order.ejs
+ │   ├── about.ejs
+ │   └── contact.ejs
+ ├── models
+ │   └── Order.js
+ ├── routes
+ │   └── orderRoutes.js
+ ├── app.js
+ └── package.json
+
+
+
+
+
+
+
+
+🍩 Core Pages
+
+You don’t need 20 pages. These are enough:
+
+Home
+
+Hero section (big cake image + tagline)
+
+“Order Now” / “WhatsApp Order” button
+
+Featured items (Best sellers)
+
+Customer testimonials
+
+Menu / Products
+
+Cakes (Birthday, Wedding, Custom)
+
+Pastries
+
+Chocolates & chocolate art
+
+Price starting from (₹)
+
+“Custom order available” note
+
+Custom Order Page (Very important)
+
+Form:
+
+Name
+
+Phone (WhatsApp)
+
+Occasion
+
+Date
+
+Budget
+
+Description
+
+Image upload (inspiration)
+
+This increases serious orders
+
+About the Chef / Brand
+
+Your story
+
+Why your desserts are premium
+
+Hygiene, quality ingredients, handcrafted
+
+Contact
+
+Phone
+
+WhatsApp click button
+
+Instagram
+
+Google Maps location (if any)
+
+2️⃣ Features that will actually help you earn 💸
+🔥 Must-have
+
+WhatsApp “Order Now” button
+
+Instagram gallery (cakes photos = trust)
+
+Mobile-first design (90% customers use phone)
+
+💡 Nice to have (Phase 2)
+
+Online payment (Razorpay)
+
+Delivery date picker
+
+Reviews section
+
+Admin panel to add products

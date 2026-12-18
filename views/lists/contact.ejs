@@ -1,0 +1,162 @@
+
+<% layout("/layouts/boilerplate.ejs") %>
+
+<main class="sbc-contact-page">
+
+    <!-- LEFT: CINEMATIC VIDEO -->
+    <section class="contact-visual">
+
+        <video class="contact-bg-video"
+               autoplay muted loop playsinline preload="metadata">
+            <source src="/assets/contact.mp4" type="video/mp4">
+        </video>
+
+        <div class="contact-video-overlay"></div>
+
+        <a href="/" class="contact-brand">
+            <span class="contact-brand-symbol">SBC.</span>
+            <span class="contact-brand-name">
+                SAHARANPUR BAKING COMPANY
+            </span>
+        </a>
+
+        <div class="contact-visual-content">
+            <span class="visual-kicker">A LITTLE SOMETHING SPECIAL</span>
+
+            <h2>
+                Made for<br>
+                <em>your moments.</em>
+            </h2>
+
+            <p>
+                From intimate celebrations to unforgettable occasions,
+                let's create something beautiful together.
+            </p>
+        </div>
+
+        <div class="contact-visual-bottom">
+            <span>HANDCRAFTED WITH LOVE</span>
+            <span>SAHARANPUR · INDIA</span>
+        </div>
+
+        <span class="contact-vertical-text">THE ART OF FINE BAKING</span>
+
+    </section>
+
+
+    <!-- RIGHT: CONTACT EXPERIENCE -->
+    <section class="contact-panel">
+
+        <div class="contact-panel-decoration" aria-hidden="true">
+            <span class="contact-orbit orbit-one"></span>
+            <span class="contact-orbit orbit-two"></span>
+            <span class="contact-sparkle">✳</span>
+        </div>
+
+        <div class="contact-content">
+
+            <div class="contact-heading-row">
+                <span class="contact-eyebrow">
+                    <span class="contact-eyebrow-dot"></span>
+                    LET'S MAKE SOMETHING BEAUTIFUL
+                </span>
+
+                <span class="contact-index">01 — 01</span>
+            </div>
+
+            <h1>
+                Let's talk<span>.</span>
+            </h1>
+
+            <p class="contact-description">
+                Have a cake in mind? Planning a celebration?
+                Tell us what you're dreaming of. We'd love to hear about it.
+            </p>
+
+
+            <form action="/contact"
+                  method="POST"
+                  class="sbc-contact-form">
+
+                <div class="contact-field">
+                    <label for="name">
+                        YOUR NAME <span>01</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="What should we call you?"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="contact-field">
+                    <label for="phone">
+                        PHONE NUMBER <span>02</span>
+                    </label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Your contact number"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <div class="contact-field">
+                    <label for="email">
+                        EMAIL ADDRESS <span>03</span>
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Where can we reach you?"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="contact-field">
+                    <label for="message">
+                        TELL US ABOUT IT <span>04</span>
+                    </label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="A birthday cake, a wedding, a little treat... "
+                        rows="3"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit">
+                    <span>Send your enquiry</span>
+                    <span class="submit-arrow">↗</span>
+                </button>
+
+            </form>
+
+
+            <div class="contact-alternative">
+                <span>Prefer a quick conversation?</span>
+                <a href="https://wa.me/919876543210" target="_blank" rel="noopener">
+                    CHAT WITH US ON WHATSAPP ↗
+                </a>
+            </div>
+
+        </div>
+
+        <div class="contact-panel-bottom">
+            <span>GOOD THINGS BEGIN WITH A HELLO.</span>
+            <span>© <%= new Date().getFullYear() %> SBC</span>
+        </div>
+
+    </section>
+
+</main>
+
+
