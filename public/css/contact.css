@@ -1,866 +1,1463 @@
 
-/* ==========================================
-   SBC — THE CAKE ATELIER
-   CONTACT PAGE REDESIGN
-========================================== */
+/* =========================================================
+   SAHARANPUR BAKING COMPANY — CONTACT PAGE
+   Premium Video Hero | Glass Panel | Flowing Light Effects
+========================================================= */
+
+
+/* =========================================================
+   00 — TYPOGRAPHY & VARIABLES
+========================================================= */
 
 .sbc-contact-page {
-    --ink: #302019;
-    --cream: #f6f0e5;
-    --muted: #88796b;
-    --caramel: #a96538;
-    --gold: #d5a36e;
+    --sbc-burgundy: #6A1D27;
+    --sbc-burgundy-dark: #42151D;
+    --sbc-burgundy-mid: #812B38;
 
-    display: grid;
-    grid-template-columns: 46% 54%;
-    min-height: 850px;
+    --sbc-blue: #91AECE;
+    --sbc-blue-light: #DCE7F1;
+    --sbc-blue-dark: #658BB5;
+
+    --sbc-cream: #F7F9FC;
+    --sbc-white: #FFFFFF;
+    --sbc-ink: #42151D;
+    --sbc-muted: #705B62;
+    --sbc-line: #D5DFE9;
+
+    --sbc-ease: cubic-bezier(.16, 1, .3, 1);
+
     width: 100%;
     overflow: hidden;
-    background: var(--cream);
-    font-family: 'DM Sans', sans-serif;
+    background: var(--sbc-cream);
+    color: var(--sbc-ink);
+    font-family: "DM Sans", Arial, sans-serif;
 }
 
-
-/* ==========================================
-   LEFT — VIDEO EDITORIAL
-========================================== */
-
-.sbc-contact-page .contact-visual {
-    position: relative;
-    min-height: 850px;
-    padding: 45px 50px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    isolation: isolate;
-    color: #fff7ed;
-    background: #291b16;
+.sbc-contact-page *,
+.sbc-contact-page *::before,
+.sbc-contact-page *::after {
+    box-sizing: border-box;
 }
 
-.contact-bg-video {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transform: scale(1.04);
-    animation: videoBreath 15s ease-in-out infinite alternate;
-}
-
-@keyframes videoBreath {
-    from { transform: scale(1.04); }
-    to { transform: scale(1.12); }
-}
-
-.contact-video-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(24, 14, 10, .52),
-            transparent 35%,
-            rgba(24, 14, 10, .12) 55%,
-            rgba(24, 14, 10, .75)
-        );
-}
-
-/* Brand */
-
-.contact-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    width: fit-content;
+.sbc-contact-page a {
+    color: inherit;
     text-decoration: none;
-    color: #fff7ed;
-    position: relative;
-    z-index: 2;
 }
 
-.contact-brand-symbol {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 48px;
-    line-height: .9;
-    letter-spacing: -2px;
-}
-
-.contact-brand-name {
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
-}
-
-/* Main editorial text */
-
-.contact-visual-content {
-    max-width: 440px;
-    position: relative;
-    z-index: 2;
-    animation: editorialReveal 1s ease both;
-}
-
-.visual-kicker {
-    display: block;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: #f0c18c;
-    margin-bottom: 24px;
-}
-
-.contact-visual-content h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(55px, 6vw, 88px);
-    line-height: .91;
-    font-weight: 500;
-    letter-spacing: -2px;
-    color: #fff7ed;
-    margin: 0 0 24px;
-}
-
-.contact-visual-content h2 em {
-    color: #edc39a;
+.sbc-contact-page h1,
+.sbc-contact-page h2,
+.sbc-contact-page .sbc-contact-closing-decoration {
+    font-family: "Modak", cursive;
     font-weight: 400;
 }
 
-.contact-visual-content p {
-    max-width: 330px;
-    font-size: 12px;
-    line-height: 1.9;
-    color: rgba(255, 247, 237, .78);
+.sbc-contact-page p,
+.sbc-contact-page h3,
+.sbc-contact-page a,
+.sbc-contact-page span {
+    font-family: "DM Sans", Arial, sans-serif;
 }
 
-.contact-visual-bottom {
+
+/* =========================================================
+   01 — FULL SCREEN VIDEO HERO
+========================================================= */
+
+.sbc-contact-hero {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 790px;
+    padding: 35px 7% 25px;
+
+    overflow: hidden;
+
+    background: var(--sbc-burgundy-dark);
+    color: white;
+}
+
+/* Background video */
+
+.sbc-contact-hero-media {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    background: var(--sbc-burgundy-dark);
+}
+
+.sbc-contact-video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform: scale(1.01);
+    transition: transform 2s var(--sbc-ease);
+}
+
+.sbc-contact-hero:hover .sbc-contact-video {
+    transform: scale(1.045);
+}
+
+/* Cinematic video overlay */
+
+.sbc-contact-hero-media::after {
+    position: absolute;
+    inset: 0;
+
+    content: "";
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(28, 15, 20, .76) 0%,
+            rgba(40, 17, 25, .52) 45%,
+            rgba(40, 17, 25, .42) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(25, 12, 17, .62) 0%,
+            transparent 48%,
+            rgba(25, 12, 17, .18) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   02 — HERO TOP STRIP
+========================================================= */
+
+.sbc-contact-hero-top {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.3);
+
+    animation: sbcNavReveal .9s .1s var(--sbc-ease) both;
+}
+
+.sbc-contact-label,
+.sbc-contact-number {
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   03 — HERO GRID
+========================================================= */
+
+.sbc-contact-hero-grid {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 8%;
+
+    width: 100%;
+    max-width: 1450px;
+
+    margin: auto;
+    padding: 65px 0;
+}
+
+
+/* =========================================================
+   04 — HERO LEFT CONTENT
+========================================================= */
+
+.sbc-contact-hero-copy {
+    max-width: 650px;
+
+    animation: sbcHeroReveal 1.2s .15s var(--sbc-ease) both;
+}
+
+.sbc-contact-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--sbc-blue-light);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sbc-contact-eyebrow > span {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--sbc-blue);
+
+    box-shadow: 0 0 0 5px rgba(145,174,206,.15);
+
+    animation: sbcPulse 2s infinite;
+}
+
+.sbc-contact-hero-copy h1 {
+    margin: 30px 0 25px;
+
+    color: white;
+    font-family: "Modak", cursive !important;
+
+    font-size: clamp(72px, 8vw, 118px);
+    font-weight: 400 !important;
+    line-height: .94;
+    letter-spacing: -1px;
+
+    animation: sbcHeadingReveal 1.15s .2s var(--sbc-ease) both;
+}
+
+.sbc-contact-hero-copy h1 em {
+    color: var(--sbc-blue);
+    font-style: normal;
+}
+
+.sbc-contact-hero-copy p {
+    max-width: 470px;
+    margin: 0;
+
+    color: rgba(255,255,255,.85);
+
+    font-size: 14px;
+    line-height: 1.95;
+
+    animation: sbcFadeUp 1s .45s var(--sbc-ease) both;
+}
+
+/* Hero CTA */
+
+.sbc-contact-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 35px;
+    padding-bottom: 11px;
+
+    border-bottom: 1px solid rgba(255,255,255,.75);
+
+    color: white !important;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    transition:
+        gap .4s var(--sbc-ease),
+        color .35s ease,
+        border-color .35s ease;
+
+    animation: sbcFadeUp 1s .6s var(--sbc-ease) both;
+}
+
+.sbc-contact-hero-link span {
+    color: var(--sbc-blue);
+    font-size: 20px;
+
+    transition: transform .4s var(--sbc-ease);
+}
+
+.sbc-contact-hero-link:hover {
+    gap: 35px;
+    border-color: var(--sbc-blue);
+    color: var(--sbc-blue) !important;
+}
+
+.sbc-contact-hero-link:hover span {
+    transform: translate(5px,-4px);
+}
+
+
+/* =========================================================
+   05 — GLASS CONTACT PANEL
+========================================================= */
+
+.sbc-contact-panel {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: 510px;
+    justify-self: end;
+
+    padding: 34px;
+
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 22px;
+
+    background: rgba(35,25,30,.55);
+
+    box-shadow:
+        0 25px 60px rgba(20,5,10,.28),
+        0 10px 25px rgba(20,5,10,.18),
+        inset 0 1px 1px rgba(255,255,255,.16);
+
+    backdrop-filter: blur(17px);
+    -webkit-backdrop-filter: blur(17px);
+
+    transform-style: preserve-3d;
+
+    animation: sbcPanelReveal 1.1s .25s var(--sbc-ease) both;
+
+    transition:
+        transform .6s var(--sbc-ease),
+        box-shadow .6s ease,
+        border-color .5s ease;
+}
+
+/* Panel reflection */
+
+.sbc-contact-panel::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    content: "";
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.16),
+            transparent 35%,
+            transparent 70%,
+            rgba(145,174,206,.13)
+        );
+
+    pointer-events: none;
+}
+
+/* Panel hover */
+
+.sbc-contact-panel:hover {
+    transform:
+        perspective(1200px)
+        translateY(-7px)
+        rotateX(1deg)
+        rotateY(-1deg);
+
+    border-color: rgba(220,231,241,.55);
+
+    box-shadow:
+        0 35px 80px rgba(20,5,10,.38),
+        0 15px 35px rgba(106,29,39,.22),
+        inset 0 1px 1px rgba(255,255,255,.2);
+}
+
+
+/* Panel heading */
+
+.sbc-contact-panel-heading {
+    margin-bottom: 25px;
+}
+
+.sbc-contact-panel-label {
+    color: var(--sbc-blue-light);
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.sbc-contact-panel-heading h2 {
+    margin: 16px 0 12px;
+
+    color: white;
+    font-family: "Modak", cursive !important;
+
+    font-size: clamp(36px, 3.6vw, 49px);
+    font-weight: 400 !important;
+    line-height: 1.05;
+}
+
+.sbc-contact-panel-heading p {
+    max-width: 340px;
+    margin: 0;
+
+    color: rgba(255,255,255,.7);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Staggered panel text */
+
+.sbc-contact-panel-heading > * {
+    animation: sbcPanelTextReveal .85s var(--sbc-ease) both;
+}
+
+.sbc-contact-panel-heading > *:nth-child(1) {
+    animation-delay: .35s;
+}
+
+.sbc-contact-panel-heading > *:nth-child(2) {
+    animation-delay: .48s;
+}
+
+.sbc-contact-panel-heading > *:nth-child(3) {
+    animation-delay: .6s;
+}
+
+
+/* =========================================================
+   06 — CONTACT OPTION ROWS
+========================================================= */
+
+.sbc-contact-option {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    padding: 21px 0;
+
+    border-top: 1px solid rgba(255,255,255,.2);
+
+    color: white !important;
+
+    transform: translateZ(0);
+
+    transition:
+        padding .4s var(--sbc-ease),
+        background .35s ease,
+        transform .4s var(--sbc-ease);
+}
+
+.sbc-contact-option:hover {
+    padding-right: 8px;
+    padding-left: 8px;
+
+    background: rgba(255,255,255,.07);
+
+    transform: translateX(7px) translateZ(15px);
+}
+
+/* Contact icon */
+
+.sbc-contact-option-icon {
+    display: flex;
+    flex: 0 0 43px;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid rgba(220,231,241,.5);
+    border-radius: 50%;
+
+    color: var(--sbc-blue-light);
+    font-size: 18px;
+
+    transition:
+        background .4s ease,
+        color .4s ease,
+        transform .4s var(--sbc-ease),
+        box-shadow .4s ease;
+}
+
+.sbc-contact-option:hover .sbc-contact-option-icon {
+    transform: rotate(-8deg) scale(1.12);
+
+    background: var(--sbc-blue-light);
+    color: var(--sbc-burgundy);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.22),
+        0 0 18px rgba(145,174,206,.3);
+}
+
+/* Contact text */
+
+.sbc-contact-option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sbc-contact-option-content > span {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--sbc-blue-light);
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.sbc-contact-option-content h3 {
+    margin: 0 0 5px;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sbc-contact-option-content p {
+    margin: 0;
+
+    color: rgba(255,255,255,.65);
+
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Arrow */
+
+.sbc-contact-option-arrow {
+    display: inline-block;
+    align-self: center;
+
+    color: var(--sbc-blue);
+    font-size: 21px;
+
+    transition: transform .4s var(--sbc-ease);
+}
+
+.sbc-contact-option:hover .sbc-contact-option-arrow {
+    transform: translate(5px,-4px);
+}
+
+
+/* =========================================================
+   07 — PANEL FOOTER
+========================================================= */
+
+.sbc-contact-panel-footer {
     display: flex;
     justify-content: space-between;
     gap: 15px;
+
+    margin-top: 12px;
+    padding-top: 19px;
+
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.sbc-contact-panel-footer span {
+    color: rgba(255,255,255,.6);
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+
+/* =========================================================
+   08 — HERO BOTTOM STRIP
+========================================================= */
+
+.sbc-contact-hero-bottom {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-top: 19px;
+
+    border-top: 1px solid rgba(255,255,255,.3);
+}
+
+.sbc-contact-hero-bottom span {
+    color: rgba(255,255,255,.85);
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+
+/* =========================================================
+   09 — INTRODUCTION SECTION
+========================================================= */
+
+.sbc-contact-intro {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10%;
+
+    padding: 120px 12%;
+
+    overflow: hidden;
+
+    background: var(--sbc-blue-light);
+}
+
+/* Decorative circle */
+
+.sbc-contact-intro::before {
+    position: absolute;
+    z-index: -1;
+
+    top: -170px;
+    right: -100px;
+
+    width: 390px;
+    height: 390px;
+
+    content: "";
+
+    border: 1px solid rgba(101,139,181,.3);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 35px rgba(101,139,181,.08),
+        inset 0 0 35px rgba(101,139,181,.06);
+
+    animation: sbcIntroOrbit 35s linear infinite;
+}
+
+.sbc-contact-intro-left,
+.sbc-contact-intro-right {
+    position: relative;
+    z-index: 1;
+}
+
+.sbc-contact-section-label {
+    color: var(--sbc-burgundy);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.sbc-contact-intro-left h2 {
+    margin: 25px 0 0;
+
+    color: var(--sbc-burgundy);
+    font-family: "Modak", cursive !important;
+
+    font-size: clamp(60px, 6vw, 88px);
+    font-weight: 400 !important;
+    line-height: .98;
+}
+
+.sbc-contact-intro-left h2 em {
+    color: var(--sbc-blue-dark);
+    font-style: normal;
+}
+
+.sbc-contact-intro-right p {
+    margin: 0 0 20px;
+
+    color: var(--sbc-muted);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* Intro link */
+
+.sbc-contact-intro-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 15px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--sbc-burgundy);
+
+    color: var(--sbc-burgundy) !important;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+
+    transition: gap .4s var(--sbc-ease), color .3s ease;
+}
+
+.sbc-contact-intro-link span {
+    color: var(--sbc-blue-dark);
+    font-size: 19px;
+
+    transition: transform .4s var(--sbc-ease);
+}
+
+.sbc-contact-intro-link:hover {
+    gap: 35px;
+    color: var(--sbc-blue-dark) !important;
+}
+
+.sbc-contact-intro-link:hover span {
+    transform: translate(5px,-4px);
+}
+
+
+/* =========================================================
+   10 — CLOSING CTA WITH GLOWING FLOWING CIRCLES
+========================================================= */
+
+.sbc-contact-closing {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 520px;
+    padding: 90px 7%;
+
+    overflow: hidden;
+
+    background-color: var(--sbc-burgundy);
+
+    background-image:
+        radial-gradient(
+            ellipse at 12% 18%,
+            rgba(145,174,206,.28),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 88% 82%,
+            rgba(255,255,255,.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 55% 50%,
+            rgba(129,43,56,.7),
+            transparent 65%
+        );
+
+    background-size: 160% 160%;
+
+    text-align: center;
+
+    animation: sbcClosingLight 12s ease-in-out infinite alternate;
+}
+
+/* Large glowing circles */
+
+.sbc-contact-closing::before,
+.sbc-contact-closing::after {
+    position: absolute;
+    z-index: -1;
+
+    content: "";
+
+    border: 1px solid rgba(220,231,241,.48);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    box-shadow:
+        0 0 15px rgba(220,231,241,.2),
+        0 0 35px rgba(145,174,206,.13),
+        inset 0 0 20px rgba(220,231,241,.12);
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            rgba(255,255,255,.2),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle,
+            rgba(145,174,206,.1),
+            transparent 70%
+        );
+
+    animation:
+        sbcCircleFloat 17s ease-in-out infinite,
+        sbcCircleGlow 5s ease-in-out infinite alternate;
+}
+
+/* First circle */
+
+.sbc-contact-closing::before {
+    top: -190px;
+    left: -110px;
+
+    width: 390px;
+    height: 390px;
+}
+
+/* Second circle */
+
+.sbc-contact-closing::after {
+    right: -130px;
+    bottom: -200px;
+
+    width: 470px;
+    height: 470px;
+
+    animation:
+        sbcCircleFloatReverse 22s ease-in-out infinite,
+        sbcCircleGlow 6s ease-in-out infinite alternate;
+}
+
+/* Closing heading */
+
+.sbc-contact-closing .sbc-contact-section-label {
+    color: var(--sbc-blue-light);
+}
+
+.sbc-contact-closing h2 {
     position: relative;
     z-index: 2;
-    font-size: 8px;
-    letter-spacing: 1.8px;
-    color: rgba(255, 247, 237, .75);
+
+    margin: 30px 0;
+
+    color: var(--sbc-cream);
+    font-family: "Modak", cursive !important;
+
+    font-size: clamp(65px, 8vw, 108px);
+    font-weight: 400 !important;
+    line-height: .98;
+
+    animation: sbcClosingText 1.1s .15s var(--sbc-ease) both;
 }
 
-.contact-vertical-text {
+.sbc-contact-closing h2 em {
+    color: var(--sbc-blue);
+    font-style: normal;
+}
+
+/* Closing button */
+
+.sbc-contact-closing-link {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 15px;
+    padding: 17px 23px;
+
+    border: 1px solid rgba(255,255,255,.65);
+
+    color: white !important;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    transition:
+        background .4s ease,
+        color .4s ease,
+        border-color .4s ease,
+        transform .4s var(--sbc-ease),
+        box-shadow .4s ease;
+
+    animation: sbcClosingText 1s .35s var(--sbc-ease) both;
+}
+
+.sbc-contact-closing-link span {
+    font-size: 19px;
+
+    transition: transform .4s var(--sbc-ease);
+}
+
+.sbc-contact-closing-link:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--sbc-blue-light);
+    background: var(--sbc-blue-light);
+
+    color: var(--sbc-burgundy) !important;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.sbc-contact-closing-link:hover span {
+    transform: translate(5px,-4px);
+}
+
+/* Decorative brand text */
+
+.sbc-contact-closing-decoration {
     position: absolute;
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    writing-mode: vertical-rl;
-    font-size: 8px;
-    letter-spacing: 3px;
-    color: rgba(255,255,255,.6);
+    right: 7%;
+    bottom: 25px;
+    z-index: 1;
+
+    color: rgba(255,255,255,.15);
+    font-family: "Modak", cursive !important;
+
+    font-size: 60px;
+
+    animation: sbcFloat 5s ease-in-out infinite;
 }
 
-@keyframes editorialReveal {
+
+/* =========================================================
+   11 — ANIMATED LIGHT PARTICLES
+   Small shimmering points across closing section
+========================================================= */
+
+.sbc-contact-closing .sbc-contact-section-label {
+    position: relative;
+    z-index: 2;
+}
+
+/* Soft glitter points */
+
+.sbc-contact-closing .sbc-contact-section-label::before,
+.sbc-contact-closing .sbc-contact-section-label::after {
+    position: absolute;
+
+    content: "✦";
+
+    color: rgba(255,255,255,.85);
+    font-size: 15px;
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,.9),
+        0 0 18px rgba(145,174,206,.9);
+
+    pointer-events: none;
+}
+
+.sbc-contact-closing .sbc-contact-section-label::before {
+    top: -75px;
+    left: -120px;
+
+    animation: sbcSparkle 3.5s ease-in-out infinite;
+}
+
+.sbc-contact-closing .sbc-contact-section-label::after {
+    right: -140px;
+    bottom: -100px;
+
+    animation: sbcSparkle 4.5s 1s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   12 — ANIMATION KEYFRAMES
+========================================================= */
+
+@keyframes sbcNavReveal {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-
-/* ==========================================
-   RIGHT — CONTACT CANVAS
-========================================== */
-
-.sbc-contact-page .contact-panel {
-    position: relative;
-    min-width: 0;
-    min-height: 850px;
-    padding: 65px clamp(35px, 7vw, 100px) 35px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    isolation: isolate;
-    overflow: hidden;
-
-    background: #f6f0e5;
-    color: var(--ink);
-}
-
-/* Quiet geometric background decoration */
-
-.contact-panel-decoration {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.contact-orbit {
-    position: absolute;
-    display: block;
-    border: 1px solid rgba(169, 101, 56, .13);
-    border-radius: 50%;
-    animation: orbitFloat 18s ease-in-out infinite alternate;
-}
-
-.orbit-one {
-    width: 400px;
-    height: 400px;
-    right: -190px;
-    top: -180px;
-}
-
-.orbit-two {
-    width: 280px;
-    height: 280px;
-    right: -130px;
-    top: -120px;
-    animation-delay: -5s;
-}
-
-.contact-sparkle {
-    position: absolute;
-    bottom: 90px;
-    left: 7%;
-    font-size: 75px;
-    font-weight: 300;
-    color: rgba(169, 101, 56, .10);
-    animation: sparkleRotate 20s linear infinite;
-}
-
-@keyframes orbitFloat {
-    from { transform: translate(0, 0) rotate(0deg); }
-    to { transform: translate(-30px, 35px) rotate(15deg); }
-}
-
-@keyframes sparkleRotate {
-    to { transform: rotate(360deg); }
-}
-
-
-/* ==========================================
-   HEADING
-========================================== */
-
-.contact-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 550px;
-    margin: auto;
-    animation: editorialReveal .9s .1s ease both;
-}
-
-.contact-heading-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 26px;
-}
-
-.contact-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #95603d;
-}
-
-.contact-eyebrow-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ad6d3c;
-    box-shadow: 0 0 0 4px rgba(173,109,60,.12);
-    animation: dotPulse 2s infinite;
-}
-
-@keyframes dotPulse {
-    50% { box-shadow: 0 0 0 8px rgba(173,109,60,0); }
-}
-
-.contact-index {
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: #aa9989;
-}
-
-.contact-content h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(65px, 7vw, 100px);
-    font-weight: 500;
-    letter-spacing: -4px;
-    line-height: .85;
-    color: #302019;
-    margin: 0 0 25px;
-}
-
-.contact-content h1 span {
-    color: #b87545;
-}
-
-.contact-description {
-    max-width: 390px;
-    font-size: 12px;
-    line-height: 1.9;
-    color: #88796b;
-    margin-bottom: 42px;
-}
-
-
-/* ==========================================
-   FORM — EDITORIAL UNDERLINES
-========================================== */
-
-.sbc-contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 27px;
-}
-
-.contact-field {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.contact-field label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.7px;
-    color: #77563e;
-}
-
-.contact-field label span {
-    color: #b5a08d;
-    font-size: 8px;
-}
-
-.contact-field input,
-.contact-field textarea {
-    width: 100%;
-    border: none;
-    border-bottom: 1px solid #d6c8b6;
-    border-radius: 0;
-    background: transparent;
-    outline: none;
-    padding: 11px 0 14px;
-
-    color: #302019;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-
-    transition: border-color .3s ease;
-}
-
-.contact-field input {
-    height: 43px;
-}
-
-.contact-field textarea {
-    min-height: 65px;
-    resize: vertical;
-}
-
-.contact-field input::placeholder,
-.contact-field textarea::placeholder {
-    color: #b3a596;
-    font-size: 12px;
-}
-
-.contact-field input:focus,
-.contact-field textarea:focus {
-    border-color: #a96538;
-}
-
-.contact-field input:focus::placeholder,
-.contact-field textarea:focus::placeholder {
-    color: #d0c1b0;
-}
-
-
-/* ==========================================
-   SEND BUTTON
-========================================== */
-
-.contact-submit {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    width: 225px;
-    min-height: 57px;
-    margin-top: 9px;
-    padding: 0 20px;
-
-    border: none;
-    border-radius: 3px;
-    background: #38231a;
-    color: #fff4e5;
-
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .5px;
-
-    cursor: pointer;
-    overflow: hidden;
-
-    box-shadow:
-        0 5px 0 #1e120d,
-        0 12px 25px rgba(56,35,26,.15);
-
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.contact-submit::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        110deg,
-        transparent 25%,
-        rgba(255,255,255,.16) 50%,
-        transparent 75%
-    );
-    transform: translateX(-120%);
-    transition: transform .6s ease;
-}
-
-.contact-submit:hover::before {
-    transform: translateX(120%);
-}
-
-.contact-submit:hover {
-    transform: translateY(-3px);
-    box-shadow:
-        0 8px 0 #1e120d,
-        0 17px 30px rgba(56,35,26,.2);
-}
-
-.contact-submit:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #1e120d;
-}
-
-.submit-arrow {
-    font-size: 21px;
-    transition: transform .3s ease;
-}
-
-.contact-submit:hover .submit-arrow {
-    transform: translate(4px, -4px);
-}
-
-
-/* ==========================================
-   WHATSAPP ALTERNATIVE
-========================================== */
-
-.contact-alternative {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
-    margin-top: 31px;
-
-    font-size: 10px;
-    color: #968576;
-}
-
-.contact-alternative a {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #9a5e35;
-    text-decoration: none;
-    border-bottom: 1px solid #bd8b63;
-    padding-bottom: 3px;
-    transition: color .3s ease;
-}
-
-.contact-alternative a:hover {
-    color: #40251a;
-}
-
-
-/* ==========================================
-   PANEL BOTTOM
-========================================== */
-
-.contact-panel-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    position: relative;
-    z-index: 2;
-
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    color: #a99785;
-}
-
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-.sbc-contact-footer {
-    min-height: 220px;
-    padding: 40px 7%;
-    background: #251913;
-    color: #f4e8d9;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 17px;
-    text-align: center;
-}
-
-.footer-brand {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 44px;
-    color: #fff2e1;
-    text-decoration: none;
-}
-
-.footer-brand span {
-    color: #c28b57;
-}
-
-.sbc-contact-footer p {
-    color: #b9a797;
-    font-size: 11px;
-    margin: 0;
-}
-
-.contact-footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 28px;
-}
-
-.contact-footer-nav a {
-    color: #d4c2b0;
-    text-decoration: none;
-    font-size: 11px;
-    transition: color .3s ease;
-}
-
-.contact-footer-nav a:hover {
-    color: #d5a36e;
-}
-
-.footer-bottom {
-    width: 100%;
-    max-width: 1100px;
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(255,255,255,.12);
-
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-
-    color: #a89584;
-    font-size: 9px;
-}
-
-.footer-bottom a {
-    color: #d5a36e;
-    text-decoration: none;
-    letter-spacing: 1px;
-}
-
-
-/* ==========================================
-   TABLET
-========================================== */
-
-@media (max-width: 950px) {
-
-    .sbc-contact-page {
-        grid-template-columns: 42% 58%;
+@keyframes sbcHeroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+        filter: blur(7px);
     }
 
-    .sbc-contact-page .contact-visual {
-        padding: 35px 28px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes sbcHeadingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+        filter: blur(7px);
     }
 
-    .sbc-contact-page .contact-panel {
-        padding: 65px 7% 30px;
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes sbcPanelReveal {
+    from {
+        opacity: 0;
+        transform: perspective(1200px) translateY(35px) rotateX(4deg);
     }
 
-    .contact-content h1 {
-        font-size: 68px;
+    to {
+        opacity: 1;
+        transform: perspective(1200px) translateY(0) rotateX(0);
+    }
+}
+
+@keyframes sbcPanelTextReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(5px);
     }
 
-    .contact-vertical-text {
-        display: none;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes sbcFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sbcPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(145,174,206,.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(145,174,206,0);
+    }
+}
+
+@keyframes sbcFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes sbcIntroOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Glowing circle movement */
+
+@keyframes sbcCircleFloat {
+    0%, 100% {
+        transform: translate3d(0,0,0) rotate(0deg) scale(1);
+    }
+
+    35% {
+        transform: translate3d(45px,35px,0) rotate(8deg) scale(1.08);
+    }
+
+    70% {
+        transform: translate3d(15px,65px,0) rotate(-5deg) scale(1.14);
+    }
+}
+
+@keyframes sbcCircleFloatReverse {
+    0%, 100% {
+        transform: translate3d(0,0,0) rotate(0deg) scale(1);
+    }
+
+    40% {
+        transform: translate3d(-45px,-35px,0) rotate(-10deg) scale(1.1);
+    }
+
+    75% {
+        transform: translate3d(-20px,-65px,0) rotate(6deg) scale(1.15);
+    }
+}
+
+/* Circle glow */
+
+@keyframes sbcCircleGlow {
+    from {
+        opacity: .45;
+        filter: brightness(.9);
+        box-shadow:
+            0 0 12px rgba(220,231,241,.12),
+            inset 0 0 15px rgba(220,231,241,.08);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.7);
+        box-shadow:
+            0 0 25px rgba(220,231,241,.32),
+            0 0 55px rgba(145,174,206,.2),
+            inset 0 0 28px rgba(220,231,241,.2);
+    }
+}
+
+/* Background light sweep */
+
+@keyframes sbcClosingLight {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+/* Glitter */
+
+@keyframes sbcSparkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.7) rotate(0deg);
+        filter: blur(1px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.35) rotate(90deg);
+        filter: blur(0);
+    }
+}
+
+@keyframes sbcClosingText {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
     }
 }
 
 
-/* ==========================================
-   MOBILE
-========================================== */
+/* =========================================================
+   13 — TABLET
+========================================================= */
 
-@media (max-width: 650px) {
+@media (max-width: 1000px) {
 
-    .sbc-contact-page {
-        grid-template-columns: 1fr;
+    .sbc-contact-hero {
+        min-height: 760px;
+        padding-right: 5%;
+        padding-left: 5%;
     }
 
-    .sbc-contact-page .contact-visual {
-        min-height: 570px;
-        padding: 30px 25px;
+    .sbc-contact-hero-grid {
+        grid-template-columns: 1fr .95fr;
+        gap: 5%;
     }
 
-    .contact-brand-symbol {
-        font-size: 40px;
+    .sbc-contact-hero-copy h1 {
+        font-size: clamp(65px, 8vw, 90px);
     }
 
-    .contact-visual-content h2 {
-        font-size: 68px;
+    .sbc-contact-panel {
+        padding: 25px;
     }
 
-    .sbc-contact-page .contact-panel {
+    .sbc-contact-panel-heading h2 {
+        font-size: 38px;
+    }
+
+    .sbc-contact-intro {
+        padding: 95px 7%;
+    }
+}
+
+
+/* =========================================================
+   14 — MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .sbc-contact-hero {
         min-height: auto;
-        padding: 75px 26px 30px;
+        padding: 24px 22px 20px;
     }
 
-    .contact-content {
-        padding: 15px 0 45px;
+    .sbc-contact-hero-top {
+        padding-bottom: 17px;
     }
 
-    .contact-content h1 {
-        font-size: 72px;
-    }
-
-    .contact-description {
-        margin-bottom: 34px;
-    }
-
-    .sbc-contact-form {
-        gap: 24px;
-    }
-
-    .contact-submit {
-        width: 100%;
-    }
-
-    .contact-panel-bottom {
+    .sbc-contact-label,
+    .sbc-contact-number {
         font-size: 7px;
+        letter-spacing: 1px;
     }
 
-    .sbc-contact-footer {
-        padding: 40px 20px 25px;
+    .sbc-contact-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+
+        padding: 75px 0 55px;
     }
 
-    .footer-bottom {
+    .sbc-contact-hero-copy {
+        max-width: 100%;
+    }
+
+    .sbc-contact-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+
+    .sbc-contact-hero-copy h1 {
+        margin: 23px 0;
+
+        font-size: clamp(59px, 13vw, 82px);
+        line-height: .98;
+    }
+
+    .sbc-contact-hero-copy p {
+        max-width: 390px;
+
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .sbc-contact-hero-link {
+        gap: 15px;
+        margin-top: 27px;
+
+        font-size: 8px;
+    }
+
+    .sbc-contact-panel {
+        max-width: none;
+
+        padding: 25px 21px;
+        border-radius: 16px;
+
+        background: rgba(35,25,30,.68);
+    }
+
+    .sbc-contact-panel-heading {
+        margin-bottom: 18px;
+    }
+
+    .sbc-contact-panel-heading h2 {
+        font-size: 39px;
+    }
+
+    .sbc-contact-panel-heading p {
+        font-size: 11px;
+    }
+
+    .sbc-contact-option {
+        gap: 13px;
+        padding: 18px 0;
+    }
+
+    .sbc-contact-option-icon {
+        flex-basis: 39px;
+
+        width: 39px;
+        height: 39px;
+
+        font-size: 16px;
+    }
+
+    .sbc-contact-option-content h3 {
+        font-size: 14px;
+    }
+
+    .sbc-contact-option-content p {
+        font-size: 9px;
+    }
+
+    .sbc-contact-panel-footer span {
+        font-size: 7px;
+        letter-spacing: .8px;
+    }
+
+    .sbc-contact-hero-bottom {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .sbc-contact-hero-bottom span {
+        font-size: 7px;
+        letter-spacing: .8px;
+    }
+
+    /* Introduction */
+
+    .sbc-contact-intro {
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+        padding: 75px 25px;
+    }
+
+    .sbc-contact-intro-left h2 {
+        margin-top: 20px;
+
+        font-size: clamp(58px, 13vw, 76px);
+    }
+
+    .sbc-contact-intro-right p {
+        font-size: 13px;
+    }
+
+    .sbc-contact-intro-link {
+        font-size: 8px;
+    }
+
+    /* Closing */
+
+    .sbc-contact-closing {
+        min-height: 410px;
+        padding: 75px 22px;
+    }
+
+    .sbc-contact-closing h2 {
+        font-size: clamp(58px, 13vw, 82px);
+    }
+
+    .sbc-contact-closing-link {
+        gap: 17px;
+        padding: 15px 17px;
+
+        font-size: 8px;
+    }
+
+    .sbc-contact-closing-decoration {
+        right: 20px;
+        bottom: 15px;
+
+        font-size: 42px;
+    }
+
+    .sbc-contact-closing::before {
+        width: 260px;
+        height: 260px;
+
+        top: -130px;
+        left: -120px;
+    }
+
+    .sbc-contact-closing::after {
+        width: 300px;
+        height: 300px;
+
+        right: -140px;
+        bottom: -150px;
+    }
+}
+
+
+/* =========================================================
+   15 — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .sbc-contact-hero {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+
+    .sbc-contact-hero-copy h1 {
+        font-size: 56px;
+    }
+
+    .sbc-contact-panel {
+        padding: 22px 17px;
+    }
+
+    .sbc-contact-panel-heading h2 {
+        font-size: 34px;
+    }
+
+    .sbc-contact-panel-footer {
         flex-direction: column;
-        align-items: center;
-        text-align: center;
+        gap: 8px;
     }
 }
 
 
-/* ==========================================
-   ACCESSIBILITY
-========================================== */
+/* =========================================================
+   16 — REDUCED MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .contact-bg-video {
-        animation: none;
-    }
 
-    .contact-content,
-    .contact-visual-content,
-    .contact-orbit,
-    .contact-sparkle,
-    .contact-eyebrow-dot {
-        animation: none;
-    }
-
-    .contact-submit,
-    .contact-field input,
-    .contact-field textarea {
-        transition: none;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ==========================================
-   SBC — VIBRANT PATISSERIE BACKGROUND
-========================================== */
-
-.sbc-contact-page .contact-panel {
-    background: #fff0df;
-    isolation: isolate;
-    overflow: hidden;
-}
-
-.sbc-contact-page .contact-panel-decoration {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-
-    background:
-        radial-gradient(ellipse at 95% 8%,
-            rgba(255, 153, 91, .55), transparent 34%),
-        radial-gradient(ellipse at 5% 90%,
-            rgba(215, 81, 100, .28), transparent 34%),
-        radial-gradient(ellipse at 82% 65%,
-            rgba(255, 190, 111, .42), transparent 35%),
-        radial-gradient(ellipse at 35% 20%,
-            rgba(245, 179, 151, .32), transparent 38%);
-}
-
-/* Floating frosting-inspired colour clouds */
-.sbc-contact-page .contact-panel-decoration::before,
-.sbc-contact-page .contact-panel-decoration::after {
-    content: "";
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    filter: blur(55px);
-    opacity: .72;
-}
-
-.sbc-contact-page .contact-panel-decoration::before {
-    top: -120px;
-    right: -90px;
-    background: linear-gradient(
-        135deg,
-        #ffad63,
-        #f36e72,
-        #ffc77c
-    );
-    clip-path: polygon(50% 0, 100% 20%, 85% 80%, 40% 100%, 0 40%);
-    animation: sbcFrostingA 12s ease-in-out infinite alternate;
-}
-
-.sbc-contact-page .contact-panel-decoration::after {
-    bottom: -150px;
-    left: -100px;
-    background: linear-gradient(
-        145deg,
-        #e65e77,
-        #f49b65,
-        #e9b05e
-    );
-    clip-path: polygon(20% 0, 100% 25%, 75% 100%, 0 70%);
-    animation: sbcFrostingB 15s ease-in-out infinite alternate;
-}
-
-/* Decorative cake-like shapes */
-.sbc-contact-page .contact-orbit {
-    position: absolute;
-    width: 230px;
-    height: 230px;
-    border: 0;
-    border-radius: 0;
-    filter: blur(32px);
-    opacity: .65;
-}
-
-.sbc-contact-page .orbit-one {
-    top: 34%;
-    right: -60px;
-    background: #f5a64f;
-    clip-path: polygon(50% 0, 100% 35%, 75% 100%, 0 70%);
-    animation: sbcFrostingC 13s ease-in-out infinite alternate;
-}
-
-.sbc-contact-page .orbit-two {
-    bottom: 10%;
-    right: 25%;
-    background: #e66d7b;
-    clip-path: polygon(25% 0, 100% 20%, 80% 100%, 0 75%);
-    animation: sbcFrostingD 16s ease-in-out infinite alternate;
-}
-
-/* Tiny decorative sprinkles */
-.sbc-contact-page .contact-sparkle {
-    position: absolute;
-    top: 44%;
-    left: 10%;
-    font-size: 75px;
-    color: rgba(190, 89, 75, .32);
-    animation: sbcSprinkle 8s ease-in-out infinite alternate;
-}
-
-/* Animations */
-@keyframes sbcFrostingA {
-    to { transform: translate(-90px, 100px) rotate(35deg) scale(1.2); }
-}
-
-@keyframes sbcFrostingB {
-    to { transform: translate(110px, -80px) rotate(-30deg) scale(1.18); }
-}
-
-@keyframes sbcFrostingC {
-    to { transform: translate(-65px, 65px) rotate(40deg); }
-}
-
-@keyframes sbcFrostingD {
-    to { transform: translate(65px, -65px) rotate(-35deg); }
-}
-
-@keyframes sbcSprinkle {
-    to { transform: translateY(-20px) rotate(25deg); }
-}
-
-/* Keep form readable */
-.sbc-contact-page .contact-content,
-.sbc-contact-page .contact-panel-bottom {
-    position: relative;
-    z-index: 2;
-}
-
-/* Mobile */
-@media (max-width: 650px) {
-    .sbc-contact-page .contact-panel-decoration::before,
-    .sbc-contact-page .contact-panel-decoration::after {
-        opacity: .48;
-        filter: blur(65px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .sbc-contact-page .contact-panel-decoration *,
-    .sbc-contact-page .contact-panel-decoration::before,
-    .sbc-contact-page .contact-panel-decoration::after {
+    .sbc-contact-page *,
+    .sbc-contact-page *::before,
+    .sbc-contact-page *::after {
         animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .sbc-contact-panel,
+    .sbc-contact-hero-copy,
+    .sbc-contact-hero-copy h1,
+    .sbc-contact-hero-copy p,
+    .sbc-contact-hero-link,
+    .sbc-contact-closing h2,
+    .sbc-contact-closing-link {
+        opacity: 1;
+        filter: none;
+        transform: none;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

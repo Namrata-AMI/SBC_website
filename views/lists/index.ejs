@@ -1,125 +1,214 @@
 
 <% layout("/layouts/boilerplate.ejs") %>
 
-
-
-<main>
+<div class="sbc-sheet">
 
     <!-- =====================================
-         01 — HERO
+         MAIN FRAME
     ====================================== -->
 
-    <section class="hero hero-showcase" id="home">
+    <div class="sbc-frame" id="home">
 
-        <div class="hero-video-wrapper">
+        <!-- NAVIGATION -->
 
-            <video
-                class="hero-bg-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                aria-hidden="true">
+        <header class="sbc-nav">
 
-                <source src="/assets/cake1.mp4" type="video/mp4">
+            <a href="#home" class="sbc-brand" aria-label="SBC Home">
+                SBC
+            </a>
 
-            </video>
+            <nav class="sbc-links" aria-label="Primary navigation">
+                <a href="#home" class="active" aria-current="page">Home</a>
+                <a href="#about">Our Story</a>
+                <a href="#collection">Our Cakes</a>
+                <a href="/contact">Contact</a>
+            </nav>
 
-        </div>
+            <a href="/contact" class="sbc-nav-cta">
+                <span>ORDER NOW</span>
+                <span class="sbc-nav-cta-circle" aria-hidden="true">↗</span>
+            </a>
 
-        <div class="hero-overlay"></div>
+        </header>
 
-            <div class="hero-content">
 
-                <span class="hero-eyebrow hero-reveal">
-                    SAHARANPUR BAKING COMPANY <span>/</span> FINE BAKES & DESSERTS
-                </span>
+        <!-- =====================================
+             HERO PANEL
+        ====================================== -->
 
-                <h1 class="brand-heading">
+        <section class="sbc-hero-panel">
 
-                    <span class="brand-line brand-line-top">
-                        A MOMENT OF
-                    </span>
+            <div class="sbc-hero-copy">
 
-                    <span class="brand-line brand-line-bottom">
-                        indulgence.
-                    </span>
-
+                <h1>
+                    A SWEETER CHOICE<br>
+                    FOR EVERYDAY<br>
+                    CELEBRATIONS
                 </h1>
 
-                <p class="hero-description hero-reveal">
-                    Thoughtfully made cakes, delicate flavours
-                    and little details worth remembering.
-                </p>
-
-                <a href="#collection" class="hero-button hero-reveal">
-                    EXPLORE THE COLLECTION <span>↗</span>
-                </a>
-
-            </div>
-
-    </section>
-
-
-    <!-- =====================================
-         02 — INTRODUCTION
-    ====================================== -->
-
-    <section class="introduction" id="about">
-
-        <div class="intro-top">
-
-            <span class="section-number">
-                01 / OUR PHILOSOPHY
-            </span>
-            <span class="intro-mark">
-                EST. WITH LOVE — SBC
-            </span>
-
-        </div>
-
-        <div class="intro-layout">
-
-            <h2 class="intro-title">
-                Not simply<br>
-                <em>something sweet.</em>
-            </h2>
-
-            <div class="intro-side">
-
-                <span class="intro-line"></span>
-
                 <p>
-                    We believe the most beautiful moments are often
-                    found in the smallest details. Every creation is
-                    thoughtfully prepared, bringing together delicate
-                    flavours, beautiful textures and the joy of something
-                    made with care.
+                    Thoughtfully crafted cakes, delicate flavours
+                    and beautiful little moments made sweeter.
                 </p>
 
-                <span class="intro-signature">
-                    The art of fine pâtisserie.
-                </span>
+                <div class="sbc-hero-actions">
 
-               <a href="/contact" class="intro-contact-cta">
-                    <span class="cta-icon">✉</span>
-                    <span class="cta-text">
-                        <strong>Have a cake in mind?</strong>
-                        <small>Get in touch with us</small>
+                    <a href="#collection" class="sbc-btn-dark">
+                        Explore Cakes
+                    </a>
+
+                    <a href="/contact"
+                       class="sbc-circle-dark"
+                       aria-label="Order now">
+                        ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="sbc-hero-stamp" aria-hidden="true">
+                FRESH<br>DAILY
+            </div>
+
+            <div class="sbc-hero-media">
+                <!-- Add hero image here -->
+                <!-- <img src="/assets/hero.jpg" alt="SBC cake collection"> -->
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INGREDIENT STRIP
+        ====================================== -->
+
+        <section class="sbc-strip-panel">
+
+            <div class="sbc-strip-copy">
+
+                <div>
+
+                    <span class="sbc-chip">
+                        THE GOOD STUFF
                     </span>
-                    <span class="cta-arrow">↗</span>
+
+                    <h2>
+                        KEEP IT FRESH.<br>
+                        KEEP IT SIMPLE.
+                    </h2>
+
+                    <p>
+                        Real ingredients. Fresh blends.
+                        Nothing unnecessary.
+                    </p>
+
+                </div>
+
+                <a href="#collection" class="sbc-strip-btn-row">
+
+                    <span class="sbc-btn-outline">
+                        Explore Flavours
+                    </span>
+
+                    <span class="sbc-circle-outline" aria-hidden="true">
+                        ↗
+                    </span>
+
                 </a>
 
             </div>
 
-        </div>
 
-        <div class="intro-bottom">
+            <div class="sbc-strip-grid">
 
-            <span>GOOD TASTE IS AN ART.</span>
+                <div class="sbc-strip-tile">
+                    <!-- Add cocoa image here -->
+                    <!-- <img src="/assets/cocoa.jpg" alt="Belgian Cocoa"> -->
+                    <span>BELGIAN COCOA</span>
+                </div>
 
-            <span>SCROLL TO DISCOVER ↓</span>
+                <div class="sbc-strip-tile">
+                    <!-- Add cream image here -->
+                    <!-- <img src="/assets/cream.jpg" alt="Fresh Cream"> -->
+                    <span>FRESH CREAM</span>
+                </div>
+
+                <div class="sbc-strip-tile">
+                    <!-- Add nuts image here -->
+                    <!-- <img src="/assets/nuts.jpg" alt="Roasted Nuts"> -->
+                    <span>ROASTED NUTS</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================
+         OUR STORY / EDITORIAL
+    ====================================== -->
+
+    <section class="sbc-editorial" id="about">
+
+        <h2>
+            Simple by nature.
+            <span class="shift">Intentional by design.</span>
+        </h2>
+
+        <div class="sbc-stagger">
+
+            <article class="sbc-stagger-item">
+
+                <div class="sbc-stagger-head">
+                    <strong>01</strong>
+                    <span>
+                        Simple ingredients,<br>
+                        nothing unnecessary.
+                    </span>
+                </div>
+
+                <div class="sbc-stagger-box">
+                    <!-- Add image here -->
+                </div>
+
+            </article>
+
+
+            <article class="sbc-stagger-item down">
+
+                <div class="sbc-stagger-head">
+                    <strong>02</strong>
+                    <span>
+                        Freshly baked,<br>
+                        thoughtfully made.
+                    </span>
+                </div>
+
+                <div class="sbc-stagger-box">
+                    <!-- Add image here -->
+                </div>
+
+            </article>
+
+
+            <article class="sbc-stagger-item">
+
+                <div class="sbc-stagger-head">
+                    <strong>03</strong>
+                    <span>
+                        Layers that taste good,<br>
+                        crafted to be shared.
+                    </span>
+                </div>
+
+                <div class="sbc-stagger-box">
+                    <!-- Add image here -->
+                </div>
+
+            </article>
 
         </div>
 
@@ -127,27 +216,21 @@
 
 
     <!-- =====================================
-         03 — COLLECTION
+         CAKE COLLECTION
     ====================================== -->
 
-    <section class="collection" id="collection">
+    <section class="sbc-collection" id="collection">
 
-        <div class="collection-heading">
+        <div class="sbc-collection-top">
 
             <div>
-
-                <span class="section-number">
-                    02 / THE COLLECTION
-                </span>
-
-                <h2>
-                    Made to be <em>savoured.</em>
-                </h2>
-
+                <span class="sbc-eyebrow">OUR FAVOURITES</span>
+                <h2>Made to be loved.</h2>
             </div>
 
             <p>
-                A selection of our handcrafted favourites.
+                Discover handcrafted favourites
+                for every occasion.
             </p>
 
         </div>
@@ -156,7 +239,7 @@
         <% const cakes = [
             {
                 name: "Belgian Chocolate",
-                type: "Chocolate · Silky ganache",
+                type: "Silky ganache · Rich chocolate",
                 image: "belgian_cake.png"
             },
             {
@@ -173,29 +256,19 @@
                 name: "Chocolate Delight",
                 type: "Chocolate · Rich indulgence",
                 image: "chocolate_delight.png"
-            },
-            {
-                name: "Signature Cake",
-                type: "Handcrafted · Made with care",
-                image: "berry.png"
-            },
-            {
-                name: "Classic Cake",
-                type: "Soft sponge · Delicate finish",
-                image: "red.jpg"
             }
         ]; %>
 
 
-        <div class="cake-grid">
+        <div class="sbc-cakes">
 
             <% cakes.forEach((cake, index) => { %>
 
-                <article class="cake-card">
+                <article class="sbc-cake">
 
                     <a
-                        href="#contact"
-                        class="cake-image"
+                        href="/contact"
+                        class="sbc-cake-img"
                         aria-label="Enquire about <%= cake.name %>">
 
                         <img
@@ -203,24 +276,17 @@
                             alt="<%= cake.name %>"
                             loading="lazy">
 
-                        <span class="cake-view">
-                            ENQUIRE ↗
+                        <span class="sbc-cake-arrow" aria-hidden="true">
+                            ↗
                         </span>
 
                     </a>
 
-                    <div class="cake-info">
+                    <div class="sbc-cake-meta">
 
                         <div>
-
-                            <h3>
-                                <%= cake.name %>
-                            </h3>
-
-                            <p>
-                                <%= cake.type %>
-                            </p>
-
+                            <h3><%= cake.name %></h3>
+                            <p><%= cake.type %></p>
                         </div>
 
                         <span>
@@ -235,144 +301,33 @@
 
         </div>
 
-
-        <div class="collection-footer">
-
-            <a href="#contact" class="text-link">
-                FIND YOUR FAVOURITE <span>↗</span>
-            </a>
-
-        </div>
-
     </section>
 
 
     <!-- =====================================
-         04 — SIGNATURE MOMENTS
+         FINAL STATEMENT
     ====================================== -->
 
-    <section class="feature">
+    <section class="sbc-statement">
 
-        <div class="feature-image">
-
-            <video autoplay muted loop playsinline preload="metadata">
-                <source src="/assets/choco_burst.mp4" type="video/mp4">
-            </video>
-
-        </div>
-
-        <div class="feature-copy">
-
-            <span class="section-number">
-                03 / SIGNATURE MOMENTS
-            </span>
-
-            <h2>
-                Made for moments<br>
-                <em>worth celebrating.</em>
-            </h2>
-
-            <a href="#contact" class="text-link">
-                MAKE AN ENQUIRY <span>↗</span>
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================
-         EDITORIAL PAUSE
-    ====================================== -->
-
-    <section class="editorial-pause">
-
-        <span class="editorial-label">
-            THE BEAUTY IS IN THE DETAILS
-        </span>
-
-        <span class="editorial-line"></span>
-
-        <h2>
-            Not just made.<br>
-            <em>Made with meaning.</em>
-        </h2>
-
-        <p>
-            A little sweetness, a little artistry,
-            and a whole lot of love in every creation.
-        </p>
-
-        <span class="editorial-number">SBC — 04</span>
-
-    </section>
-
-
-    <!-- =====================================
-         05 — OUR CRAFT
-    ====================================== -->
-
-    <section class="craft">
-
-        <div class="craft-image">
-
-            <video autoplay muted loop playsinline preload="metadata">
-                <source src="/assets/macron.mp4" type="video/mp4">
-            </video>
-
-        </div>
-
-        <div class="craft-copy">
-
-            <span class="section-number">
-                04 / THE CRAFT
-            </span>
-
-            <h2>
-                A little patience.<br>
-                <em>A lot of passion.</em>
-            </h2>
-
-            <p>
-                Every layer, texture and finishing touch reflects
-                our love for the art of fine pâtisserie.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================
-         06 — CONTACT
-    ====================================== -->
-
-    <section class="contact" id="contact">
-
-        <span class="section-number">
-            05 / SAY HELLO
+        <span class="sbc-eyebrow">
+            A LITTLE MORE THAN JUST CAKE
         </span>
 
         <h2>
-            Something sweet<br>
-            <em>starts here.</em>
+            Made for sharing.<br>
+            Made for memories.
         </h2>
 
         <p>
-            Custom cakes, special occasions and everything in between.
+            Birthdays, celebrations or just because.
+            Make every occasion a little sweeter with SBC.
         </p>
 
-        <a
-            href="mailto:namratateshwer@gmail.com"
-            class="contact-link">
-
-            GET IN TOUCH <span>↗</span>
-
+        <a href="/contact" class="sbc-btn-dark">
+            Let's Create Something ↗
         </a>
 
     </section>
 
-</main>
-
-
-
+</div>
