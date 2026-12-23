@@ -2096,3 +2096,67 @@ a {
 
 
 
+/* =========================================================
+   SBC — GLOBAL RESPONSIVE FOUNDATION
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+.container,
+.container-fluid,
+main,
+section {
+    max-width: 100%;
+}
+
+.row {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    img,
+    video {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

@@ -1,12 +1,13 @@
 
 /* =========================================================
-   SAHARANPUR BAKING COMPANY — CONTACT PAGE
-   Premium Video Hero | Glass Panel | Flowing Light Effects
+   SAHARANPUR BAKING COMPANY
+   CONTACT PAGE — COMPLETE STYLESHEET
+   Full Viewport Video Hero | Glass Panel | Premium Motion
 ========================================================= */
 
 
 /* =========================================================
-   00 — TYPOGRAPHY & VARIABLES
+   00 — VARIABLES & BASE
 ========================================================= */
 
 .sbc-contact-page {
@@ -28,9 +29,12 @@
 
     width: 100%;
     overflow: hidden;
+
     background: var(--sbc-cream);
     color: var(--sbc-ink);
+
     font-family: "DM Sans", Arial, sans-serif;
+    font-synthesis: none;
 }
 
 .sbc-contact-page *,
@@ -49,6 +53,7 @@
 .sbc-contact-page .sbc-contact-closing-decoration {
     font-family: "Modak", cursive;
     font-weight: 400;
+    font-synthesis: none;
 }
 
 .sbc-contact-page p,
@@ -60,7 +65,7 @@
 
 
 /* =========================================================
-   01 — FULL SCREEN VIDEO HERO
+   01 — FULL VIEWPORT VIDEO HERO
 ========================================================= */
 
 .sbc-contact-hero {
@@ -72,16 +77,19 @@
     flex-direction: column;
     justify-content: space-between;
 
-    min-height: 790px;
-    padding: 35px 7% 25px;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 27px 6% 22px;
 
     overflow: hidden;
 
     background: var(--sbc-burgundy-dark);
-    color: white;
+    color: var(--sbc-white);
 }
 
-/* Background video */
+/* Background media */
 
 .sbc-contact-hero-media {
     position: absolute;
@@ -99,6 +107,8 @@
     position: absolute;
     inset: 0;
 
+    display: block;
+
     width: 100%;
     height: 100%;
 
@@ -110,10 +120,10 @@
 }
 
 .sbc-contact-hero:hover .sbc-contact-video {
-    transform: scale(1.045);
+    transform: scale(1.035);
 }
 
-/* Cinematic video overlay */
+/* Cinematic overlay */
 
 .sbc-contact-hero-media::after {
     position: absolute;
@@ -125,14 +135,14 @@
         linear-gradient(
             90deg,
             rgba(28, 15, 20, .76) 0%,
-            rgba(40, 17, 25, .52) 45%,
-            rgba(40, 17, 25, .42) 100%
+            rgba(40, 17, 25, .55) 48%,
+            rgba(40, 17, 25, .43) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(25, 12, 17, .62) 0%,
-            transparent 48%,
-            rgba(25, 12, 17, .18) 100%
+            rgba(25, 12, 17, .55) 0%,
+            transparent 45%,
+            rgba(25, 12, 17, .20) 100%
         );
 
     pointer-events: none;
@@ -152,7 +162,10 @@
     justify-content: space-between;
     gap: 20px;
 
-    padding-bottom: 20px;
+    flex-shrink: 0;
+
+    padding-bottom: 17px;
+
     border-bottom: 1px solid rgba(255,255,255,.3);
 
     animation: sbcNavReveal .9s .1s var(--sbc-ease) both;
@@ -161,6 +174,7 @@
 .sbc-contact-label,
 .sbc-contact-number {
     color: white;
+
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -176,26 +190,30 @@
     z-index: 2;
 
     display: grid;
-    grid-template-columns: 1.05fr .95fr;
+    grid-template-columns: 1.08fr .92fr;
     align-items: center;
-    gap: 8%;
+
+    gap: clamp(35px, 6vw, 100px);
 
     width: 100%;
-    max-width: 1450px;
+    max-width: 1500px;
 
-    margin: auto;
-    padding: 65px 0;
+    flex: 1;
+
+    margin: 0 auto;
+    padding: clamp(30px, 5vh, 60px) 0;
 }
 
 
 /* =========================================================
-   04 — HERO LEFT CONTENT
+   04 — LEFT HERO CONTENT
 ========================================================= */
 
 .sbc-contact-hero-copy {
-    max-width: 650px;
+    width: 100%;
+    max-width: 690px;
 
-    animation: sbcHeroReveal 1.2s .15s var(--sbc-ease) both;
+    animation: sbcHeroReveal 1.1s .15s var(--sbc-ease) both;
 }
 
 .sbc-contact-eyebrow {
@@ -217,6 +235,7 @@
     height: 8px;
 
     border-radius: 50%;
+
     background: var(--sbc-blue);
 
     box-shadow: 0 0 0 5px rgba(145,174,206,.15);
@@ -225,15 +244,18 @@
 }
 
 .sbc-contact-hero-copy h1 {
-    margin: 30px 0 25px;
+    margin: 27px 0 24px;
 
     color: white;
-    font-family: "Modak", cursive !important;
 
-    font-size: clamp(72px, 8vw, 118px);
-    font-weight: 400 !important;
-    line-height: .94;
-    letter-spacing: -1px;
+    font-family: "Modak", cursive;
+    font-size: clamp(68px, 7.5vw, 112px);
+    font-weight: 400;
+
+    line-height: .98;
+    letter-spacing: 0;
+
+    font-synthesis: none;
 
     animation: sbcHeadingReveal 1.15s .2s var(--sbc-ease) both;
 }
@@ -245,6 +267,7 @@
 
 .sbc-contact-hero-copy p {
     max-width: 470px;
+
     margin: 0;
 
     color: rgba(255,255,255,.85);
@@ -253,49 +276,6 @@
     line-height: 1.95;
 
     animation: sbcFadeUp 1s .45s var(--sbc-ease) both;
-}
-
-/* Hero CTA */
-
-.sbc-contact-hero-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 25px;
-
-    margin-top: 35px;
-    padding-bottom: 11px;
-
-    border-bottom: 1px solid rgba(255,255,255,.75);
-
-    color: white !important;
-
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-
-    transition:
-        gap .4s var(--sbc-ease),
-        color .35s ease,
-        border-color .35s ease;
-
-    animation: sbcFadeUp 1s .6s var(--sbc-ease) both;
-}
-
-.sbc-contact-hero-link span {
-    color: var(--sbc-blue);
-    font-size: 20px;
-
-    transition: transform .4s var(--sbc-ease);
-}
-
-.sbc-contact-hero-link:hover {
-    gap: 35px;
-    border-color: var(--sbc-blue);
-    color: var(--sbc-blue) !important;
-}
-
-.sbc-contact-hero-link:hover span {
-    transform: translate(5px,-4px);
 }
 
 
@@ -309,14 +289,15 @@
 
     width: 100%;
     max-width: 510px;
+
     justify-self: end;
 
-    padding: 34px;
+    padding: clamp(26px, 2.8vw, 38px);
 
     border: 1px solid rgba(255,255,255,.3);
     border-radius: 22px;
 
-    background: rgba(35,25,30,.55);
+    background: rgba(35,25,30,.57);
 
     box-shadow:
         0 25px 60px rgba(20,5,10,.28),
@@ -336,14 +317,13 @@
         border-color .5s ease;
 }
 
-/* Panel reflection */
-
 .sbc-contact-panel::before {
     position: absolute;
     inset: 0;
     z-index: -1;
 
     content: "";
+
     border-radius: inherit;
 
     background:
@@ -357,8 +337,6 @@
 
     pointer-events: none;
 }
-
-/* Panel hover */
 
 .sbc-contact-panel:hover {
     transform:
@@ -376,7 +354,9 @@
 }
 
 
-/* Panel heading */
+/* =========================================================
+   06 — PANEL HEADING
+========================================================= */
 
 .sbc-contact-panel-heading {
     margin-bottom: 25px;
@@ -394,24 +374,27 @@
     margin: 16px 0 12px;
 
     color: white;
-    font-family: "Modak", cursive !important;
 
-    font-size: clamp(36px, 3.6vw, 49px);
-    font-weight: 400 !important;
+    font-family: "Modak", cursive;
+    font-size: clamp(36px, 3.4vw, 49px);
+    font-weight: 400;
+
     line-height: 1.05;
+    font-synthesis: none;
 }
 
 .sbc-contact-panel-heading p {
     max-width: 340px;
+
     margin: 0;
 
-    color: rgba(255,255,255,.7);
+    color: rgba(255,255,255,.75);
 
     font-size: 12px;
     line-height: 1.8;
 }
 
-/* Staggered panel text */
+/* Staggered text animation */
 
 .sbc-contact-panel-heading > * {
     animation: sbcPanelTextReveal .85s var(--sbc-ease) both;
@@ -431,7 +414,7 @@
 
 
 /* =========================================================
-   06 — CONTACT OPTION ROWS
+   07 — CONTACT OPTION ROWS
 ========================================================= */
 
 .sbc-contact-option {
@@ -445,7 +428,7 @@
 
     border-top: 1px solid rgba(255,255,255,.2);
 
-    color: white !important;
+    color: white;
 
     transform: translateZ(0);
 
@@ -461,10 +444,8 @@
 
     background: rgba(255,255,255,.07);
 
-    transform: translateX(7px) translateZ(15px);
+    transform: translateX(5px) translateZ(15px);
 }
-
-/* Contact icon */
 
 .sbc-contact-option-icon {
     display: flex;
@@ -489,17 +470,13 @@
 }
 
 .sbc-contact-option:hover .sbc-contact-option-icon {
-    transform: rotate(-8deg) scale(1.12);
+    transform: rotate(-8deg) scale(1.1);
 
     background: var(--sbc-blue-light);
     color: var(--sbc-burgundy);
 
-    box-shadow:
-        0 8px 20px rgba(0,0,0,.22),
-        0 0 18px rgba(145,174,206,.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,.22);
 }
-
-/* Contact text */
 
 .sbc-contact-option-content {
     flex: 1;
@@ -508,6 +485,7 @@
 
 .sbc-contact-option-content > span {
     display: block;
+
     margin-bottom: 6px;
 
     color: var(--sbc-blue-light);
@@ -529,19 +507,17 @@
 .sbc-contact-option-content p {
     margin: 0;
 
-    color: rgba(255,255,255,.65);
+    color: rgba(255,255,255,.7);
 
     font-size: 10px;
     line-height: 1.6;
 }
 
-/* Arrow */
-
 .sbc-contact-option-arrow {
     display: inline-block;
-    align-self: center;
 
     color: var(--sbc-blue);
+
     font-size: 21px;
 
     transition: transform .4s var(--sbc-ease);
@@ -553,7 +529,7 @@
 
 
 /* =========================================================
-   07 — PANEL FOOTER
+   08 — PANEL FOOTER
 ========================================================= */
 
 .sbc-contact-panel-footer {
@@ -568,7 +544,7 @@
 }
 
 .sbc-contact-panel-footer span {
-    color: rgba(255,255,255,.6);
+    color: rgba(255,255,255,.65);
 
     font-size: 8px;
     font-weight: 800;
@@ -577,7 +553,7 @@
 
 
 /* =========================================================
-   08 — HERO BOTTOM STRIP
+   09 — HERO BOTTOM STRIP
 ========================================================= */
 
 .sbc-contact-hero-bottom {
@@ -589,7 +565,9 @@
     justify-content: space-between;
     gap: 20px;
 
-    padding-top: 19px;
+    flex-shrink: 0;
+
+    padding-top: 17px;
 
     border-top: 1px solid rgba(255,255,255,.3);
 }
@@ -604,7 +582,7 @@
 
 
 /* =========================================================
-   09 — INTRODUCTION SECTION
+   10 — INTRODUCTION SECTION
 ========================================================= */
 
 .sbc-contact-intro {
@@ -616,14 +594,12 @@
     align-items: center;
     gap: 10%;
 
-    padding: 120px 12%;
+    padding: 115px 12%;
 
     overflow: hidden;
 
     background: var(--sbc-blue-light);
 }
-
-/* Decorative circle */
 
 .sbc-contact-intro::before {
     position: absolute;
@@ -665,11 +641,13 @@
     margin: 25px 0 0;
 
     color: var(--sbc-burgundy);
-    font-family: "Modak", cursive !important;
 
+    font-family: "Modak", cursive;
     font-size: clamp(60px, 6vw, 88px);
-    font-weight: 400 !important;
+    font-weight: 400;
+
     line-height: .98;
+    font-synthesis: none;
 }
 
 .sbc-contact-intro-left h2 em {
@@ -686,8 +664,6 @@
     line-height: 2;
 }
 
-/* Intro link */
-
 .sbc-contact-intro-link {
     display: inline-flex;
     align-items: center;
@@ -698,7 +674,7 @@
 
     border-bottom: 1px solid var(--sbc-burgundy);
 
-    color: var(--sbc-burgundy) !important;
+    color: var(--sbc-burgundy);
 
     font-size: 9px;
     font-weight: 800;
@@ -716,7 +692,7 @@
 
 .sbc-contact-intro-link:hover {
     gap: 35px;
-    color: var(--sbc-blue-dark) !important;
+    color: var(--sbc-blue-dark);
 }
 
 .sbc-contact-intro-link:hover span {
@@ -725,7 +701,7 @@
 
 
 /* =========================================================
-   10 — CLOSING CTA WITH GLOWING FLOWING CIRCLES
+   11 — CLOSING CTA
 ========================================================= */
 
 .sbc-contact-closing {
@@ -768,7 +744,7 @@
     animation: sbcClosingLight 12s ease-in-out infinite alternate;
 }
 
-/* Large glowing circles */
+/* Decorative circles */
 
 .sbc-contact-closing::before,
 .sbc-contact-closing::after {
@@ -804,8 +780,6 @@
         sbcCircleGlow 5s ease-in-out infinite alternate;
 }
 
-/* First circle */
-
 .sbc-contact-closing::before {
     top: -190px;
     left: -110px;
@@ -813,8 +787,6 @@
     width: 390px;
     height: 390px;
 }
-
-/* Second circle */
 
 .sbc-contact-closing::after {
     right: -130px;
@@ -828,9 +800,12 @@
         sbcCircleGlow 6s ease-in-out infinite alternate;
 }
 
-/* Closing heading */
+/* Closing text */
 
 .sbc-contact-closing .sbc-contact-section-label {
+    position: relative;
+    z-index: 2;
+
     color: var(--sbc-blue-light);
 }
 
@@ -841,11 +816,13 @@
     margin: 30px 0;
 
     color: var(--sbc-cream);
-    font-family: "Modak", cursive !important;
 
+    font-family: "Modak", cursive;
     font-size: clamp(65px, 8vw, 108px);
-    font-weight: 400 !important;
+    font-weight: 400;
+
     line-height: .98;
+    font-synthesis: none;
 
     animation: sbcClosingText 1.1s .15s var(--sbc-ease) both;
 }
@@ -870,7 +847,7 @@
 
     border: 1px solid rgba(255,255,255,.65);
 
-    color: white !important;
+    color: white;
 
     font-size: 9px;
     font-weight: 800;
@@ -898,7 +875,7 @@
     border-color: var(--sbc-blue-light);
     background: var(--sbc-blue-light);
 
-    color: var(--sbc-burgundy) !important;
+    color: var(--sbc-burgundy);
 
     box-shadow: 0 12px 30px rgba(0,0,0,.2);
 }
@@ -907,7 +884,7 @@
     transform: translate(5px,-4px);
 }
 
-/* Decorative brand text */
+/* Decorative SBC text */
 
 .sbc-contact-closing-decoration {
     position: absolute;
@@ -916,25 +893,16 @@
     z-index: 1;
 
     color: rgba(255,255,255,.15);
-    font-family: "Modak", cursive !important;
 
+    font-family: "Modak", cursive;
     font-size: 60px;
+
+    font-synthesis: none;
 
     animation: sbcFloat 5s ease-in-out infinite;
 }
 
-
-/* =========================================================
-   11 — ANIMATED LIGHT PARTICLES
-   Small shimmering points across closing section
-========================================================= */
-
-.sbc-contact-closing .sbc-contact-section-label {
-    position: relative;
-    z-index: 2;
-}
-
-/* Soft glitter points */
+/* Sparkle details */
 
 .sbc-contact-closing .sbc-contact-section-label::before,
 .sbc-contact-closing .sbc-contact-section-label::after {
@@ -986,8 +954,8 @@
 @keyframes sbcHeroReveal {
     from {
         opacity: 0;
-        transform: translateY(45px);
-        filter: blur(7px);
+        transform: translateY(35px);
+        filter: blur(6px);
     }
 
     to {
@@ -1000,8 +968,8 @@
 @keyframes sbcHeadingReveal {
     from {
         opacity: 0;
-        transform: translateY(35px) scale(.97);
-        filter: blur(7px);
+        transform: translateY(30px) scale(.98);
+        filter: blur(5px);
     }
 
     to {
@@ -1014,7 +982,7 @@
 @keyframes sbcPanelReveal {
     from {
         opacity: 0;
-        transform: perspective(1200px) translateY(35px) rotateX(4deg);
+        transform: perspective(1200px) translateY(30px) rotateX(3deg);
     }
 
     to {
@@ -1026,8 +994,8 @@
 @keyframes sbcPanelTextReveal {
     from {
         opacity: 0;
-        transform: translateY(22px);
-        filter: blur(5px);
+        transform: translateY(18px);
+        filter: blur(4px);
     }
 
     to {
@@ -1079,8 +1047,6 @@
     }
 }
 
-/* Glowing circle movement */
-
 @keyframes sbcCircleFloat {
     0%, 100% {
         transform: translate3d(0,0,0) rotate(0deg) scale(1);
@@ -1109,8 +1075,6 @@
     }
 }
 
-/* Circle glow */
-
 @keyframes sbcCircleGlow {
     from {
         opacity: .45;
@@ -1130,8 +1094,6 @@
     }
 }
 
-/* Background light sweep */
-
 @keyframes sbcClosingLight {
     from {
         background-position: 0% 50%;
@@ -1141,8 +1103,6 @@
         background-position: 100% 50%;
     }
 }
-
-/* Glitter */
 
 @keyframes sbcSparkle {
     0%, 100% {
@@ -1180,18 +1140,19 @@
 @media (max-width: 1000px) {
 
     .sbc-contact-hero {
-        min-height: 760px;
-        padding-right: 5%;
-        padding-left: 5%;
+        min-height: 100vh;
+        min-height: 100svh;
+
+        padding: 25px 5% 20px;
     }
 
     .sbc-contact-hero-grid {
         grid-template-columns: 1fr .95fr;
-        gap: 5%;
+        gap: 4%;
     }
 
     .sbc-contact-hero-copy h1 {
-        font-size: clamp(65px, 8vw, 90px);
+        font-size: clamp(58px, 7vw, 82px);
     }
 
     .sbc-contact-panel {
@@ -1203,7 +1164,7 @@
     }
 
     .sbc-contact-intro {
-        padding: 95px 7%;
+        padding: 90px 7%;
     }
 }
 
@@ -1216,6 +1177,8 @@
 
     .sbc-contact-hero {
         min-height: auto;
+        height: auto;
+
         padding: 24px 22px 20px;
     }
 
@@ -1233,7 +1196,9 @@
         grid-template-columns: 1fr;
         gap: 45px;
 
-        padding: 75px 0 55px;
+        flex: initial;
+
+        padding: 65px 0 50px;
     }
 
     .sbc-contact-hero-copy {
@@ -1259,17 +1224,11 @@
         line-height: 1.85;
     }
 
-    .sbc-contact-hero-link {
-        gap: 15px;
-        margin-top: 27px;
-
-        font-size: 8px;
-    }
-
     .sbc-contact-panel {
         max-width: none;
 
         padding: 25px 21px;
+
         border-radius: 16px;
 
         background: rgba(35,25,30,.68);
@@ -1438,7 +1397,6 @@
     .sbc-contact-hero-copy,
     .sbc-contact-hero-copy h1,
     .sbc-contact-hero-copy p,
-    .sbc-contact-hero-link,
     .sbc-contact-closing h2,
     .sbc-contact-closing-link {
         opacity: 1;
@@ -1461,3 +1419,343 @@
 
 
 
+
+
+
+/* =========================================================
+   SBC CONTACT — PREMIUM SHIMMER & LIGHT ANIMATIONS
+========================================================= */
+
+
+/* 01 — SLOW CINEMATIC LIGHT SWEEP */
+
+.sbc-contact-hero-media::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: -50%;
+
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(220, 231, 241, .07) 45%,
+        rgba(255, 255, 255, .16) 50%,
+        rgba(145, 174, 206, .08) 55%,
+        transparent 65%
+    );
+
+    transform: translateX(-75%);
+    animation: sbcCinematicShine 11s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes sbcCinematicShine {
+    0%, 15% {
+        transform: translateX(-75%);
+    }
+
+    65%, 100% {
+        transform: translateX(75%);
+    }
+}
+
+
+/* 02 — SHIMMERING MAIN HEADING */
+
+.sbc-contact-hero-copy h1 {
+    background: linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #ffffff 38%,
+        #DCE7F1 48%,
+        #91AECE 52%,
+        #ffffff 62%,
+        #ffffff 100%
+    );
+
+    background-size: 250% 100%;
+    background-position: 100% 50%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        sbcHeadingReveal 1.15s .2s var(--sbc-ease) both,
+        sbcTextShimmer 7s 1.5s ease-in-out infinite;
+}
+
+.sbc-contact-hero-copy h1 em {
+    background: linear-gradient(
+        110deg,
+        #91AECE,
+        #ffffff,
+        #91AECE
+    );
+
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: sbcTextShimmer 5s ease-in-out infinite;
+}
+
+@keyframes sbcTextShimmer {
+    0%, 100% {
+        background-position: 100% 50%;
+    }
+
+    50% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* 03 — GLASS PANEL MOVING REFLECTION */
+
+.sbc-contact-panel {
+    overflow: hidden;
+}
+
+.sbc-contact-panel::after {
+    content: "";
+
+    position: absolute;
+    top: -100%;
+    left: -70%;
+
+    width: 55%;
+    height: 300%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.10),
+        rgba(220,231,241,.19),
+        transparent
+    );
+
+    transform: rotate(25deg);
+    pointer-events: none;
+
+    animation: sbcGlassReflection 9s ease-in-out infinite;
+}
+
+@keyframes sbcGlassReflection {
+    0%, 25% {
+        left: -75%;
+    }
+
+    65%, 100% {
+        left: 140%;
+    }
+}
+
+
+/* 04 — CONTACT ROW GLOSSY HOVER */
+
+.sbc-contact-option {
+    overflow: hidden;
+}
+
+.sbc-contact-option::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -120%;
+
+    width: 65%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.12),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left .8s ease;
+
+    pointer-events: none;
+}
+
+.sbc-contact-option:hover::before {
+    left: 140%;
+}
+
+
+/* 05 — GLOWING ICONS */
+
+.sbc-contact-option-icon {
+    box-shadow: 0 0 0 rgba(145,174,206,0);
+
+    transition:
+        transform .45s var(--sbc-ease),
+        background .4s ease,
+        color .4s ease,
+        box-shadow .5s ease;
+}
+
+.sbc-contact-option:hover .sbc-contact-option-icon {
+    box-shadow:
+        0 0 15px rgba(145,174,206,.35),
+        0 0 30px rgba(145,174,206,.15);
+}
+
+
+/* 06 — SHIMMERING CLOSING HEADING */
+
+.sbc-contact-closing h2 {
+    background: linear-gradient(
+        110deg,
+        #F7F9FC 0%,
+        #F7F9FC 35%,
+        #DCE7F1 50%,
+        #ffffff 60%,
+        #F7F9FC 75%
+    );
+
+    background-size: 250% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        sbcClosingText 1.1s .15s var(--sbc-ease) both,
+        sbcTextShimmer 8s 1.5s ease-in-out infinite;
+}
+
+.sbc-contact-closing h2 em {
+    background: linear-gradient(
+        110deg,
+        #91AECE,
+        #ffffff,
+        #91AECE
+    );
+
+    background-size: 200% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* 07 — CLOSING BUTTON SHINE */
+
+.sbc-contact-closing-link {
+    overflow: hidden;
+}
+
+.sbc-contact-closing-link::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    transform: translateX(-120%) skewX(-20deg);
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+    );
+
+    transition: transform .8s ease;
+
+    pointer-events: none;
+}
+
+.sbc-contact-closing-link:hover::before {
+    transform: translateX(120%) skewX(-20deg);
+}
+
+
+/* 08 — INTRO SECTION SOFT LIGHT */
+
+.sbc-contact-intro {
+    background-image:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255,255,255,.65),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(145,174,206,.16),
+            transparent 35%
+        );
+}
+
+
+/* 09 — CLOSING SECTION GLOW */
+
+.sbc-contact-closing {
+    background-size: 200% 200%;
+
+    animation:
+        sbcClosingLight 14s ease-in-out infinite alternate;
+}
+
+
+/* 10 — ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .sbc-contact-hero-media::before,
+    .sbc-contact-panel::after,
+    .sbc-contact-option::before {
+        animation: none !important;
+    }
+
+    .sbc-contact-hero-copy h1,
+    .sbc-contact-hero-copy h1 em,
+    .sbc-contact-closing h2,
+    .sbc-contact-closing h2 em {
+        animation: none !important;
+        background: none;
+        -webkit-text-fill-color: currentColor;
+    }
+}
+
+/* Keep effects subtle on small screens */
+
+@media (max-width: 700px) {
+    .sbc-contact-hero-media::before {
+        opacity: .55;
+    }
+
+    .sbc-contact-panel::after {
+        opacity: .5;
+    }
+}
+
+/* =========================================================
+   WHATSAPP LINK — FORCE WHITE TEXT
+========================================================= */
+
+.sbc-contact-page a[href*="wa.me"],
+.sbc-contact-page a[href*="whatsapp"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.sbc-contact-page a[href*="wa.me"] *,
+.sbc-contact-page a[href*="whatsapp"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.sbc-contact-page a[href*="wa.me"]:hover,
+.sbc-contact-page a[href*="whatsapp"]:hover {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
